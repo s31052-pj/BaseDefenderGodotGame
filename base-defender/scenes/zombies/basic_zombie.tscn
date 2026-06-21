@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dsoqeao1rvgmm"]
+
+[ext_resource type="Script" uid="uid://djmcnuippva0u" path="res://scripts/enemies/basic_zombie.gd" id="1_mp2nm"]
+[ext_resource type="Texture2D" uid="uid://cytq8e2taeuki" path="res://assets/sprites/zombies/zombie_1.png" id="2_trdey"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trdey"]
+size = Vector2(45, 60)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_background"]
+bg_color = Color(0.16, 0.04, 0.04, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_fill"]
+bg_color = Color(0.9, 0.05, 0.04, 1)
+
+[node name="BasicZombie" type="CharacterBody2D" unique_id=17890946]
+script = ExtResource("1_mp2nm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1399691156]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_trdey")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1805088847]
+shape = SubResource("RectangleShape2D_trdey")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1641056852]
+custom_minimum_size = Vector2(48, 6)
+offset_left = -24.0
+offset_top = -46.0
+offset_right = 24.0
+offset_bottom = -40.0
+max_value = 10.0
+value = 10.0
+show_percentage = false
+theme_override_styles/background = SubResource("StyleBoxFlat_health_background")
+theme_override_styles/fill = SubResource("StyleBoxFlat_health_fill")

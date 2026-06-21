@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/basic_zombie.gd" id="1_titan"]
+[ext_resource type="Texture2D" path="res://assets/sprites/zombies/zombie_titan.png" id="2_titan"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_titan"]
+size = Vector2(60, 76)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_background"]
+bg_color = Color(0.16, 0.04, 0.04, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_fill"]
+bg_color = Color(0.95, 0.48, 0.05, 1)
+
+[node name="TitanZombie" type="CharacterBody2D"]
+script = ExtResource("1_titan")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -10)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_titan")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_titan")
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+custom_minimum_size = Vector2(64, 7)
+offset_left = -32.0
+offset_top = -68.0
+offset_right = 32.0
+offset_bottom = -61.0
+max_value = 40.0
+value = 40.0
+show_percentage = false
+theme_override_styles/background = SubResource("StyleBoxFlat_health_background")
+theme_override_styles/fill = SubResource("StyleBoxFlat_health_fill")

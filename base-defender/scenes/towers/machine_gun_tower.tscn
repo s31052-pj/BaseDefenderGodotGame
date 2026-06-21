@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cbxxfvpqiprtg"]
+
+[ext_resource type="Script" uid="uid://dfo8s3ojod3mn" path="res://scripts/towers/machine_gun_tower.gd" id="1_n604k"]
+[ext_resource type="Texture2D" uid="uid://cuexstty1fel4" path="res://assets/sprites/towers/turret_1.png" id="2_n604k"]
+
+[node name="MachineGunTower" type="Node2D" unique_id=319448945]
+script = ExtResource("1_n604k")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=415819924]
+scale = Vector2(0.064, 0.064)
+texture = ExtResource("2_n604k")

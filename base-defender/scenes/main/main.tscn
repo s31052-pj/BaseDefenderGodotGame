@@ -1,0 +1,365 @@
+[gd_scene format=3 uid="uid://bmetfi1fccnmv"]
+
+[ext_resource type="Script" uid="uid://b0bdmarmf4gsb" path="res://scripts/core/board.gd" id="1_iuonh"]
+[ext_resource type="Script" uid="uid://1k3sg4ic106y" path="res://scripts/core/main.gd" id="1_k2fmo"]
+[ext_resource type="Script" uid="uid://wbitgt36ypyl" path="res://scripts/systems/spawner.gd" id="3_k2fmo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/maps/game_map1.png" id="4_map"]
+[ext_resource type="Texture2D" uid="uid://cuexstty1fel4" path="res://assets/sprites/towers/turret_1.png" id="5_turret"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/basedefender_music.ogg" id="6_music"]
+
+[node name="Main" type="Node2D" unique_id=656733343]
+script = ExtResource("1_k2fmo")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2091018079]
+
+[node name="MapBackground" type="Sprite2D" parent="." unique_id=1898493420]
+position = Vector2(0, 47)
+scale = Vector2(0.642, 0.709)
+texture = ExtResource("4_map")
+
+[node name="Board" type="Node2D" parent="." unique_id=146844422]
+script = ExtResource("1_iuonh")
+
+[node name="Towers" type="Node2D" parent="." unique_id=1215944583]
+
+[node name="Zombies" type="Node2D" parent="." unique_id=1970387410]
+
+[node name="Projectiles" type="Node2D" parent="." unique_id=425091213]
+
+[node name="UI" type="Node2D" parent="." unique_id=2076292459]
+
+[node name="Spawner" type="Node2D" parent="." unique_id=590287830]
+script = ExtResource("3_k2fmo")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="."]
+volume_db = -12.0
+stream = ExtResource("6_music")
+autoplay = true
+
+[node name="GameUI" type="CanvasLayer" parent="." unique_id=1926453233]
+
+[node name="Root" type="Control" parent="GameUI" unique_id=1844301172]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ShopBackground" type="ColorRect" parent="GameUI/Root" unique_id=1332282515]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 72.0
+grow_horizontal = 2
+color = Color(0.11, 0.12, 0.14, 0.94)
+
+[node name="ShopBar" type="HBoxContainer" parent="GameUI/Root" unique_id=712228482]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = -12.0
+offset_bottom = 62.0
+grow_horizontal = 2
+theme_override_constants/separation = 12
+
+[node name="GoldLabel" type="Label" parent="GameUI/Root/ShopBar" unique_id=1851589496]
+custom_minimum_size = Vector2(95, 0)
+layout_mode = 2
+text = "Gold: 100"
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="GameUI/Root/ShopBar" unique_id=266702560]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Score: 0"
+vertical_alignment = 1
+
+[node name="WaveLabel" type="Label" parent="GameUI/Root/ShopBar" unique_id=1185930024]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "Wave: 0/1"
+vertical_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="GameUI/Root/ShopBar"]
+custom_minimum_size = Vector2(82, 0)
+layout_mode = 2
+text = "Map: 1/2"
+vertical_alignment = 1
+
+[node name="BaseLabel" type="Label" parent="GameUI/Root/ShopBar" unique_id=1019471939]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+text = "Base HP: 1000"
+vertical_alignment = 1
+
+[node name="TurretButton" type="Button" parent="GameUI/Root/ShopBar" unique_id=1894763639]
+custom_minimum_size = Vector2(112, 44)
+layout_mode = 2
+text = "10 Gold"
+icon = ExtResource("5_turret")
+expand_icon = true
+
+[node name="TowerInfoLabel" type="Label" parent="GameUI/Root/ShopBar"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "No tower"
+vertical_alignment = 1
+
+[node name="DamageUpgradeButton" type="Button" parent="GameUI/Root/ShopBar"]
+custom_minimum_size = Vector2(82, 44)
+layout_mode = 2
+disabled = true
+text = "DMG"
+
+[node name="SpeedUpgradeButton" type="Button" parent="GameUI/Root/ShopBar"]
+custom_minimum_size = Vector2(82, 44)
+layout_mode = 2
+disabled = true
+text = "SPD"
+
+[node name="SellTowerButton" type="Button" parent="GameUI/Root/ShopBar"]
+custom_minimum_size = Vector2(82, 44)
+layout_mode = 2
+disabled = true
+text = "Sell"
+
+[node name="StartWaveButton" type="Button" parent="GameUI/Root/ShopBar" unique_id=1035715282]
+custom_minimum_size = Vector2(120, 44)
+layout_mode = 2
+text = "Start Wave"
+
+[node name="StatusLabel" type="Label" parent="GameUI/Root/ShopBar" unique_id=541630754]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Buy turrets, then start Wave 1"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="FpsLabel" type="Label" parent="GameUI/Root" unique_id=836278192]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -34.0
+offset_right = 112.0
+offset_bottom = -10.0
+grow_vertical = 0
+text = "FPS: 0"
+
+[node name="SurvivalTimeLabel" type="Label" parent="GameUI/Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -222.0
+offset_top = 78.0
+offset_right = -18.0
+offset_bottom = 116.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 24
+text = "Survival: 00:00"
+horizontal_alignment = 2
+
+[node name="SecretSGBButton" type="Button" parent="GameUI/Root"]
+visible = false
+modulate = Color(1, 1, 1, 0.92)
+layout_mode = 0
+offset_left = 889.0
+offset_top = 544.0
+offset_right = 991.0
+offset_bottom = 606.0
+mouse_default_cursor_shape = 2
+mouse_filter = 0
+z_index = 100
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "SGD"
+flat = true
+
+[node name="EndScreen" type="CanvasLayer" parent="." unique_id=1674140279]
+visible = false
+
+[node name="Root" type="Control" parent="EndScreen" unique_id=466773371]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="EndScreen/Root" unique_id=1393065956]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.06, 0.05, 0.92)
+
+[node name="CenterContainer" type="CenterContainer" parent="EndScreen/Root" unique_id=1817837027]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EndScreen/Root/CenterContainer" unique_id=1134991310]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="EndLabel" type="Label" parent="EndScreen/Root/CenterContainer/VBoxContainer" unique_id=1392165718]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Victory"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="EndScreen/Root/CenterContainer/VBoxContainer" unique_id=739470510]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Score: 0   Best: 0"
+horizontal_alignment = 1
+
+[node name="RankingLabel" type="Label" parent="EndScreen/Root/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Ranking"
+horizontal_alignment = 1
+
+[node name="ButtonRow" type="HBoxContainer" parent="EndScreen/Root/CenterContainer/VBoxContainer" unique_id=2132604470]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="RestartButton" type="Button" parent="EndScreen/Root/CenterContainer/VBoxContainer/ButtonRow" unique_id=482233728]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "Restart"
+
+[node name="BonusButton" type="Button" parent="EndScreen/Root/CenterContainer/VBoxContainer/ButtonRow" unique_id=1553029241]
+custom_minimum_size = Vector2(170, 48)
+layout_mode = 2
+text = "Bonus Round"
+
+[node name="NextLevelButton" type="Button" parent="EndScreen/Root/CenterContainer/VBoxContainer/ButtonRow"]
+custom_minimum_size = Vector2(170, 48)
+layout_mode = 2
+text = "Next Map"
+
+[node name="SecretLevelButton" type="Button" parent="EndScreen/Root/CenterContainer/VBoxContainer/ButtonRow"]
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+text = "Secret Level"
+
+[node name="ExitButton" type="Button" parent="EndScreen/Root/CenterContainer/VBoxContainer/ButtonRow" unique_id=940299748]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "Exit"
+
+[node name="MainMenu" type="CanvasLayer" parent="." unique_id=1381648351]
+
+[node name="Root" type="Control" parent="MainMenu" unique_id=1414406043]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="MainMenu/Root" unique_id=504537145]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.09, 0.11, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/Root" unique_id=1482614114]
+custom_minimum_size = Vector2(320, 310)
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -155.0
+offset_right = 160.0
+offset_bottom = 155.0
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="MainMenu/Root/VBoxContainer" unique_id=2085817552]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "Base Defender"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="MainMenu/Root/VBoxContainer" unique_id=756693373]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "Start Game"
+
+[node name="SettingsButton" type="Button" parent="MainMenu/Root/VBoxContainer"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "Settings"
+
+[node name="ExitButton" type="Button" parent="MainMenu/Root/VBoxContainer" unique_id=1009674825]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "Exit"
+
+[node name="SettingsPanel" type="PanelContainer" parent="MainMenu/Root"]
+visible = false
+custom_minimum_size = Vector2(460, 260)
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -130.0
+offset_right = 230.0
+offset_bottom = 130.0
+
+[node name="MarginContainer" type="MarginContainer" parent="MainMenu/Root/SettingsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/Root/SettingsPanel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="MainMenu/Root/SettingsPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="MusicLabel" type="Label" parent="MainMenu/Root/SettingsPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Music Volume: 60%"
+horizontal_alignment = 1
+
+[node name="MusicVolumeSlider" type="HSlider" parent="MainMenu/Root/SettingsPanel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+max_value = 100.0
+step = 1.0
+value = 60.0
+
+[node name="BackButton" type="Button" parent="MainMenu/Root/SettingsPanel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+text = "Back"
