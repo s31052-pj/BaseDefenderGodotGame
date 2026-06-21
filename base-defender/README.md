@@ -36,12 +36,4 @@ Base Defender to gra typu tower defense stworzona w silniku Godot. Zadaniem grac
 
 ## Autor
 
-Autor: [uzupełnij imię i nazwisko]
-
-## Użycie AI
-
-AI zostało wykorzystane jako pomoc podczas tworzenia wybranych fragmentów kodu i rozwiązywania problemów. Autor zapoznał się z wygenerowanymi elementami i potrafi wyjaśnić ich działanie.
-
-## Wykorzystane materiały
-
-Grafiki i muzyka: [uzupełnij źródła oraz informacje o licencjach].
+Autor: Łukasz Burnicki s31052
